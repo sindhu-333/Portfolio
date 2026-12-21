@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { assetUrl } from '../../utils/assetUrl';
 import { IconImage } from './Icons';
 
 interface AssetFrameProps {
@@ -64,7 +65,7 @@ export function AssetFrame({
       {/* Real image fades in seamlessly if present */}
       {status !== 'missing' && (
         <img
-          src={src}
+          src={assetUrl(src)}
           alt={alt}
           loading="lazy"
           onLoad={() => setStatus('loaded')}

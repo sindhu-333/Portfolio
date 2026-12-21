@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { domainPresets, type Project } from '../../data/portfolioData';
 import { EASE_ARCHITECTURAL } from '../motion/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 import { AssetFrame } from './AssetFrame';
 import { IconClose, IconExternal } from './Icons';
 
@@ -165,7 +166,7 @@ export function ProjectDrawer({ project, still, onClose }: ProjectDrawerProps) {
                     <div className="space-y-3">
                       <div className="relative overflow-hidden rounded-xl border border-white/12 bg-[#05070B]">
                         <img
-                          src={activeShot.src}
+                          src={assetUrl(activeShot.src)}
                           alt={activeShot.caption}
                           className="aspect-[16/9] w-full object-cover object-top"
                         />
@@ -208,7 +209,7 @@ export function ProjectDrawer({ project, still, onClose }: ProjectDrawerProps) {
                             }`}
                           >
                             <img
-                              src={shot.src}
+                              src={assetUrl(shot.src)}
                               alt={`Thumbnail ${idx + 1}`}
                               className="h-full w-full object-cover object-top"
                             />
@@ -276,7 +277,7 @@ export function ProjectDrawer({ project, still, onClose }: ProjectDrawerProps) {
                     >
                       <div className="overflow-hidden">
                         <img
-                          src={shot.src}
+                          src={assetUrl(shot.src)}
                           alt={shot.caption}
                           className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                         />

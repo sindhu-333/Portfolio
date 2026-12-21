@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { type AchievementType, type TimelineEntry } from '../../data/portfolioData';
 import { EASE_ARCHITECTURAL } from '../motion/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 import { AssetFrame } from './AssetFrame';
 import { IconClose } from './Icons';
 
@@ -191,7 +192,7 @@ export function AchievementDrawer({ entry, still, onClose }: AchievementDrawerPr
                 className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-6"
               >
                 <img
-                  src={activePhoto}
+                  src={assetUrl(activePhoto)}
                   alt="Enlarged event view"
                   className="max-h-[85vh] max-w-full rounded-xl object-contain"
                 />

@@ -10,6 +10,7 @@ import { EASE_ARCHITECTURAL, Reveal } from '../motion/Reveal';
 import { ScrambleText } from '../motion/ScrambleText';
 import { ScrollDepthSection, ScrollSlideCard } from '../motion/ScrollChoreography';
 import { TiltCard } from '../motion/TiltCard';
+import { assetUrl } from '../../utils/assetUrl';
 import {
   IconArrowUpRight,
   IconCheck,
@@ -144,7 +145,7 @@ export function CertificatesSection({ still }: CertificatesSectionProps) {
                     {/* Real Rendered Certificate Preview Image */}
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-white">
                       <img
-                        src={`/certificates/${cert.file}`}
+                        src={assetUrl(`/certificates/${cert.file}`)}
                         alt={`${cert.label} certificate`}
                         loading="lazy"
                         className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
@@ -245,7 +246,7 @@ export function CertificatesSection({ still }: CertificatesSectionProps) {
               {/* Full Crisp Certificate Photo */}
               <div className="overflow-hidden rounded-xl border border-white/15 bg-white shadow-inner">
                 <img
-                  src={`/certificates/${selected.file}`}
+                  src={assetUrl(`/certificates/${selected.file}`)}
                   alt={`${selected.label} full certificate`}
                   className="max-h-[55vh] w-full object-contain"
                 />
@@ -311,7 +312,7 @@ export function CertificatesSection({ still }: CertificatesSectionProps) {
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <a
-                    href={`/certificates/${selected.file.replace(/\.png$/i, '.pdf')}`}
+                    href={assetUrl(`/certificates/${selected.file.replace(/\.png$/i, '.pdf')}`)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-400/15 px-4 py-2 font-mono text-xs font-medium text-cyan-100 transition-colors hover:border-cyan-300 hover:bg-cyan-400/25"

@@ -9,6 +9,7 @@ import {
 import { BlueprintFallback } from '../3d/BlueprintFallback';
 import { MagneticButton } from '../motion/MagneticButton';
 import { EASE_ARCHITECTURAL } from '../motion/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 import { IconArrowDown, IconCommand, IconDownload } from '../ui/Icons';
 
 const SystemsCoreCanvas = lazy(() => import('../3d/SystemsCoreCanvas'));
@@ -176,7 +177,7 @@ export function HeroSection({
             <MagneticButton
               variant="ghost"
               still={still}
-              href={identity.resumePath}
+              href={assetUrl(identity.resumePath)}
               download
               cursorLabel="PDF"
             >

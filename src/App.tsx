@@ -27,6 +27,7 @@ import CommandPalette, { type PaletteCommand } from './components/ui/CommandPale
 import { AchievementDrawer } from './components/ui/AchievementDrawer';
 import { ProjectDrawer } from './components/ui/ProjectDrawer';
 import { Toast } from './components/ui/Toast';
+import { assetUrl } from './utils/assetUrl';
 
 export default function App() {
   const [still, setStill] = useReducedMotionPref();
@@ -182,10 +183,10 @@ export default function App() {
         hint: 'PDF',
         action: () => {
           const a = document.createElement('a');
-          a.href = identity.resumePath;
+          a.href = assetUrl(identity.resumePath);
           a.download = 'resume.pdf';
           a.click();
-          notify('Requested /resume.pdf download');
+          notify('Downloading resume.pdf');
         },
       },
     ];

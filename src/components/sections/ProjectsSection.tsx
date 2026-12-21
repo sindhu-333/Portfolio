@@ -16,6 +16,7 @@ import {
   StickyStackDeck,
 } from '../motion/ScrollChoreography';
 import { TiltCard } from '../motion/TiltCard';
+import { assetUrl } from '../../utils/assetUrl';
 import { IconArrowUpRight, IconExternal } from '../ui/Icons';
 
 interface ProjectsSectionProps {
@@ -60,7 +61,7 @@ function FeaturedProjectCard({
       {cover ? (
         <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#05070B]">
           <img
-            src={cover.src}
+            src={assetUrl(cover.src)}
             alt={cover.caption}
             loading="lazy"
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
